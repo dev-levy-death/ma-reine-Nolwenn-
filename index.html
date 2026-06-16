@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Pour Nolwenn • Élégance</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        /* --- Réinitialisation --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #fef9f7 0%, #fdeef2 100%);
+            font-family: 'Inter', sans-serif;
+            color: #2c1a25;
+            scroll-behavior: smooth;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1.5rem;
+        }
+
+        h1, h2, .quote {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .container {
+            max-width: 780px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* --- Hero --- */
+        .hero {
+            text-align: center;
+            padding: 2rem 1rem 1rem;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            font-weight: 600;
+            background: linear-gradient(120deg, #b34e6e, #db7f9b);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+        }
+
+        .sub {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: #c887a2;
+            margin-top: 0.25rem;
+        }
+
+        .message-card {
+            max-width: 680px;
+            margin: 2rem auto 0;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(4px);
+            padding: 2rem;
+            border-radius: 2rem;
+            border: 1px solid rgba(255, 205, 220, 0.6);
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #3d2633;
+        }
+
+        /* --- Sections --- */
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 500;
+            margin: 3.5rem 0 1.5rem;
+            color: #ad607b;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 2px;
+            background: #e2bfcf;
+            margin: 0.6rem auto 0;
+        }
+
+        /* --- Galerie --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .gallery-card {
+            background: white;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            transition: transform 0.25s ease, box-shadow 0.3s;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.02), 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px -15px rgba(0,0,0,0.12);
+        }
+
+        .img-wrapper {
+            background: #f8eef2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 280px;
+            padding: 0.5rem;
+        }
+
+        .gallery-img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            transition: transform 0.4s;
+        }
+
+        .gallery-card:hover .gallery-img {
+            transform: scale(1.02);
+        }
+
+        .img-caption {
+            padding: 0.8rem;
+            text-align: center;
+            font-weight: 500;
+            color: #a46480;
+            background: #fffcfd;
+            border-top: 1px solid #fae4ec;
+        }
+
+        /* --- Raisons --- */
+        .reasons-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.8rem;
+        }
+
+        .reason-card {
+            background: #fffbfd;
+            border-radius: 1.5rem;
+            padding: 1.6rem 1rem;
+            width: 220px;
+            text-align: center;
+            transition: all 0.2s;
+            border: 1px solid #fae3ec;
+        }
+
+        .reason-card:hover {
+            border-color: #ecbfd1;
+            background: white;
+        }
+
+        .reason-emoji {
+            font-size: 2.2rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .reason-card h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #bc6b8a;
+        }
+
+        /* --- Souvenirs --- */
+        .souvenirs-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: center;
+        }
+
+        .souvenir-item {
+            background: #fffafc;
+            border-radius: 1.2rem;
+            padding: 1.3rem;
+            width: 280px;
+            border-left: 5px solid #e9b7cb;
+            transition: 0.15s;
+        }
+
+        .souvenir-item:hover {
+            background: #ffffff;
+            border-left-color: #cf8faa;
+        }
+
+        .souvenir-date {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #bf7d9a;
+            margin-bottom: 0.4rem;
+        }
+
+        /* --- Footer --- */
+        .footer {
+            margin-top: 4rem;
+            background: #fef0f5;
+            border-radius: 2rem;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .quote {
+            font-size: 1.1rem;
+            font-style: italic;
+        }
+
+        /* --- Lecteur MP3 --- */
+        .audio-player {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border-radius: 3rem;
+            padding: 0.5rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border: 1px solid #f5d3e0;
+            z-index: 1000;
+        }
+
+        .audio-player button {
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            cursor: pointer;
+            color: #b65375;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.1s;
+        }
+
+        .audio-player button:hover {
+            background: #fae1eb;
+        }
+
+        .audio-player input {
+            width: 130px;
+            accent-color: #cd8aaa;
+        }
+
+        .time-info {
+            font-size: 0.7rem;
+            font-family: monospace;
+            color: #946a7e;
+        }
+
+        /* --- Animations --- */
+        .animate-item {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .animate-item.in-view {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 700px) {
+            body {
+                padding: 1rem;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .section-title {
+                font-size: 1.6rem;
+            }
+            .audio-player input {
+                width: 90px;
+            }
+            .reason-card {
+                width: 100%;
+                max-width: 280px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Hero -->
+        <div class="hero animate-item">
+            <h1>Pour Nolwenn</h1>
+            <div class="sub">♡ l’évidence ♡</div>
+            <div class="message-card">
+                Tu es la douceur qui colore mes jours,<br>
+                la raison secrète de mes sourires. <br>
+                Je t’aime simplement, infiniment, sans bruit.
+            </div>
+        </div>
+
+        <!-- Galerie -->
+        <h2 class="section-title animate-item">Nos instants</h2>
+        <div class="gallery-grid" id="galleryGrid"></div>
+
+        <!-- Pourquoi je t'aime -->
+        <h2 class="section-title animate-item">Pourquoi je t’aime</h2>
+        <div class="reasons-grid" id="reasonsGrid"></div>
+
+        <!-- Souvenirs -->
+        <h2 class="section-title animate-item">Souvenirs</h2>
+        <div class="souvenirs-container" id="souvenirsContainer"></div>
+
+        <!-- Footer -->
+        <footer class="footer animate-item">
+            <div class="quote">“ Aimer, c’est trouver sa richesse hors de soi. ”</div>
+            <div style="margin-top: 1rem; font-size: 0.85rem;">⋆⋅☆⋅⋆  pour l’éternité  ⋆⋅☆⋅⋆</div>
+            <small style="display: block; margin-top: 1rem; opacity: 0.6;">avec tout mon cœur</small>
+        </footer>
+    </div>
+
+    <!-- Lecteur MP3 -->
+    <div class="audio-player">
+        <button id="playBtn">▶️</button>
+        <input type="range" id="seekBar" value="0" step="0.01">
+        <span id="timeLabel" class="time-info">0:00 / 0:00</span>
+    </div>
+    <audio id="audio" preload="auto">
+        <!-- ✅ Ton fichier musique.mp3 est référencé ici -->
+        <source src="musique.mp3" type="audio/mpeg">
+        Votre navigateur ne supporte pas l'audio.
+    </audio>
+
+    <script>
+        // ========== 1. DONNÉES (PHOTOS, RAISONS, SOUVENIRS) ==========
+        const galleryImages = [
+            { url: "https://www.image2url.com/r2/default/images/1781580145389-65756365-1cb6-49c6-a0fc-a4b662767990.jpg", caption: "Notre complicité" },
+            { url: "https://www.image2url.com/r2/default/images/1781580101453-db185837-4394-4550-8893-c135b16e4cc2.jpg", caption: "Ton sourire unique" }
+        ];
+
+        const reasonsList = [
+            { emoji: "✨", title: "Ta lumière", desc: "Tu rends l’ordinaire merveilleux." },
+            { emoji: "🌹", title: "Ton élégance", desc: "Dans tes gestes, une douceur rare." },
+            { emoji: "🎶", title: "Ton rire", desc: "La plus belle des mélodies." },
+            { emoji: "🕊️", title: "Ta présence", desc: "Avec toi, tout devient plus léger." }
+        ];
+
+        const souvenirsList = [
+            { date: "Premier regard", text: "Ce jour où tout a basculé sans un mot." },
+            { date: "Nos silences partagés", text: "Comprendre sans parler." },
+            { date: "L’évidence", text: "Savoir que c’est toi, pour toujours." }
+        ];
+
+        // ========== 2. CONSTRUCTION DES ÉLÉMENTS ==========
+        function buildGallery() {
+            const container = document.getElementById('galleryGrid');
+            if (!container) return;
+            container.innerHTML = '';
+            galleryImages.forEach((img, idx) => {
+                const card = document.createElement('div');
+                card.className = 'gallery-card animate-item';
+                card.style.animationDelay = `${idx * 0.08}s`;
+                card.innerHTML = `
+                    <div class="img-wrapper">
+                        <img class="gallery-img" src="${img.url}" alt="${img.caption}" loading="lazy" onerror="this.src='https://placehold.co/600x450/f7e4eb/b45a7a?text=Photo'">
+                    </div>
+                    <div class="img-caption">${img.caption}</div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function buildReasons() {
+            const container = document.getElementById('reasonsGrid');
+            if (!container) return;
+            container.innerHTML = '';
+            reasonsList.forEach((r, i) => {
+                const div = document.createElement('div');
+                div.className = 'reason-card animate-item';
+                div.style.animationDelay = `${i * 0.1}s`;
+                div.innerHTML = `<div class="reason-emoji">${r.emoji}</div><h3>${r.title}</h3><p>${r.desc}</p>`;
+                container.appendChild(div);
+            });
+        }
+
+        function buildSouvenirs() {
+            const container = document.getElementById('souvenirsContainer');
+            if (!container) return;
+            container.innerHTML = '';
+            souvenirsList.forEach((s, i) => {
+                const div = document.createElement('div');
+                div.className = 'souvenir-item animate-item';
+                div.style.animationDelay = `${i * 0.1}s`;
+                div.innerHTML = `<div class="souvenir-date">📖 ${s.date}</div><div class="souvenir-text">${s.text}</div>`;
+                container.appendChild(div);
+            });
+        }
+
+        buildGallery();
+        buildReasons();
+        buildSouvenirs();
+
+        // ========== 3. LECTEUR MP3 ==========
+        const audioElem = document.getElementById('audio');
+        const playBtn = document.getElementById('playBtn');
+        const seekBar = document.getElementById('seekBar');
+        const timeLabel = document.getElementById('timeLabel');
+        let isPlaying = false;
+
+        function formatTime(sec) {
+            if (isNaN(sec)) return "0:00";
+            const mins = Math.floor(sec / 60);
+            const seconds = Math.floor(sec % 60);
+            return `${mins}:${seconds < 10 ? '0' : ''}${seconds}`;
+        }
+
+        function updateUI() {
+            if (audioElem.duration && !isNaN(audioElem.duration)) {
+                seekBar.value = audioElem.currentTime / audioElem.duration;
+                timeLabel.textContent = `${formatTime(audioElem.currentTime)} / ${formatTime(audioElem.duration)}`;
+            } else {
+                timeLabel.textContent = "0:00 / ?:??";
+            }
+        }
+
+        audioElem.addEventListener('loadedmetadata', () => {
+            seekBar.value = 0;
+            timeLabel.textContent = `0:00 / ${formatTime(audioElem.duration)}`;
+        });
+
+        audioElem.addEventListener('timeupdate', updateUI);
+        audioElem.addEventListener('play', () => {
+            isPlaying = true;
+            playBtn.innerHTML = '⏸️';
+        });
+        audioElem.addEventListener('pause', () => {
+            isPlaying = false;
+            playBtn.innerHTML = '▶️';
+        });
+        audioElem.addEventListener('ended', () => {
+            isPlaying = false;
+            playBtn.innerHTML = '▶️';
+            seekBar.value = 0;
+            timeLabel.textContent = `0:00 / ${formatTime(audioElem.duration)}`;
+        });
+
+        playBtn.addEventListener('click', () => {
+            if (isPlaying) {
+                audioElem.pause();
+            } else {
+                audioElem.play().catch(() => {
+                    alert("❌ Le fichier 'musique.mp3' est introuvable.\nVérifie qu'il est bien dans le même dossier que code.html.");
+                });
+            }
+        });
+
+        seekBar.addEventListener('input', (e) => {
+            if (audioElem.duration) {
+                audioElem.currentTime = e.target.value * audioElem.duration;
+                updateUI();
+            }
+        });
+
+        // ========== 4. ANIMATIONS ==========
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('in-view');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: "0px 0px -20px 0px" });
+        document.querySelectorAll('.animate-item').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
